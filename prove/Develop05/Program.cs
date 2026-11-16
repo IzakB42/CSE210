@@ -4,6 +4,8 @@ class Program
 {
     static void Main(string[] args)
     {
-        Console.WriteLine("Hello Develop05 World!");
+        Menu m1 = new Menu();
+
+        m1.RunQuest();
     }
 }
