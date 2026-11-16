@@ -9,11 +9,17 @@ class SimpleGoal : BaseGoal
 
     public override string GetString()
     {
-        return $"[{_points}] {_name} ({_description})";
+        if (_completed)
+        return $"[X] {_name} ({_description})";
+
+        else
+        {
+            return $"[ ] {_name} ({_description})";
+        }
     }
 
     public override void RecordEvent()
     {
-        throw new NotImplementedException();
+        _completed = true;
     }
 }
