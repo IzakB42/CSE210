@@ -2,9 +2,11 @@ class Menu
 {
     private int _choice;
     private int _goaltype;
+    private Goals _menuGoals;
 
     public void RunQuest()
     {
+        _menuGoals = new Goals();
         while(_choice != 6)
         {
             Console.WriteLine("Menu Options:");
@@ -21,6 +23,7 @@ class Menu
             _choice = int.Parse(_stringChoice);
 
             if (_choice == 1)
+            // Create Goal
             {
                 Console.WriteLine("The types of Goals are:");
                 Console.WriteLine("1. Simple Goal");
@@ -45,8 +48,8 @@ class Menu
                     int points = int.Parse(_stringPoints);
 
                     SimpleGoal s1 = new SimpleGoal(name, description, points);
-
-                    Console.WriteLine(s1.GetString());
+                    _menuGoals.AddGoal(s1);
+                    // Console.WriteLine(s1.GetString());
                 }
 
                 else if (_goaltype == 2)
@@ -61,20 +64,24 @@ class Menu
             }
 
             else if (_choice == 2)
+            // List Goals
             {
-                
+                _menuGoals.DisplayGoals();
             }
 
             else if (_choice == 3)
+            // Save Goals
             {
                 
             }
 
             else if (_choice == 4)
+            // Load Goals
             {
                 
             }
             else if (_choice == 5)
+            // Record Event
             {
                 
             }
