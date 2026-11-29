@@ -1,25 +1,18 @@
 class SimpleGoal : BaseGoal
 {
-    private bool _completed;
-
-    public SimpleGoal(string name, string description, int points) : base(name, description, points)
+    public SimpleGoal(string name, string description, int points, bool complete, string goalType)
+    : base (name, description, points, complete, goalType)
     {
-        _completed = false;
+    }
+    public SimpleGoal() : base("SimpleGoal")
+    {
+        
     }
 
-    public override string GetString()
+    public override int RecordEvent()
     {
-        if (_completed)
-        return $"[X] {_name} ({_description})";
-
-        else
-        {
-            return $"[ ] {_name} ({_description})";
-        }
+        return MarkComplete();
+        // Marks _completed as true and returns _points
     }
 
-    public override void RecordEvent()
-    {
-        _completed = true;
-    }
 }

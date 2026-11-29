@@ -1,7 +1,7 @@
 class Menu
 {
     private int _choice;
-    private int _goaltype;
+    private int _goal;
     private Goals _menuGoals;
 
     public void RunQuest()
@@ -33,31 +33,20 @@ class Menu
 
                 string _stringGoalType = Console.ReadLine();
                 // Check int again
-                _goaltype = int.Parse(_stringGoalType);
+                _goal = int.Parse(_stringGoalType);
 
-                if (_goaltype == 1)
+                if (_goal == 1)
                 {
-                    Console.Write("What is the name of your goal? ");
-                    string name = Console.ReadLine();
-
-                    Console.Write("What is a short description of it? ");
-                    string description = Console.ReadLine();
-
-                    Console.Write("What is the amount of points associated with this goal? ");
-                    string _stringPoints = Console.ReadLine();
-                    int points = int.Parse(_stringPoints);
-
-                    SimpleGoal s1 = new SimpleGoal(name, description, points);
+                    SimpleGoal s1 = new SimpleGoal();
                     _menuGoals.AddGoal(s1);
-                    // Console.WriteLine(s1.GetString());
                 }
 
-                else if (_goaltype == 2)
+                else if (_goal == 2)
                 {
                     
                 }
 
-                else if (_goaltype == 3)
+                else if (_goal == 3)
                 {
                     
                 }
@@ -67,6 +56,9 @@ class Menu
             // List Goals
             {
                 _menuGoals.DisplayGoals();
+                Console.WriteLine();
+                _menuGoals.DisplayScore();
+                Console.WriteLine();
             }
 
             else if (_choice == 3)

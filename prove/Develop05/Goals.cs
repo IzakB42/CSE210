@@ -1,19 +1,31 @@
 class Goals
 {
-    private List<BaseGoal> _goals;
+    private List<BaseGoal> _goals = new();
     private int _totalPoints;
+    private string _filename;
+
+    // public Goals()
+    // {
+    //     _goals = new List<BaseGoal>();
+    //     _totalPoints = 0;
+    // }
 
     public void LoadGoals()
     {
-        
+        string[] lines = System.IO.File.ReadAllLines(_filename);
+
+        foreach (string line in lines)
+        {
+            
+        }
     }
     public void SaveGoals()
     {
-        using (StreamWriter outputFile = new StreamWriter("goals.txt"))
+        using (StreamWriter outputFile = new StreamWriter(_filename))
         {
             foreach(BaseGoal goal in _goals)
             {
-                outputFile.WriteLine(goal.GetString());
+                outputFile.WriteLine(goal.GetConsoleString());
             }
         }
     }
@@ -23,22 +35,32 @@ class Goals
 
         foreach(BaseGoal goal in _goals)
         {
-            Console.WriteLine($"{i}. {goal.GetString()}");
+            Console.WriteLine($"{i}. {goal.GetConsoleString()}");
             i++;
         }
 
-        Console.WriteLine($"You have {_totalPoints} points.");
     }
-    public string DisplayScore()
+    public void DisplayScore()
     {
-        return $"";
+        Console.WriteLine($"You have {_totalPoints} points.");
     }
     public void PointTracker()
     {
-        
+        foreach(BaseGoal goal in _goals)
+        {
+            if (goal.GetCompleted())
+            {
+                _totalPoints = _totalPoints + goal.GetPoints();
+            }
+        }
     }
     public void AddGoal(BaseGoal goal)
     {
         _goals.Add(goal);
+    }
+
+    public void ObtainFileName(string file)
+    {
+        _filename = file;
     }
 }

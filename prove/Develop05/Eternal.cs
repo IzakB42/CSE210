@@ -1,12 +1,25 @@
 class EternalGoal : BaseGoal
 {
-    public EternalGoal(string name, string description, int points) : base(name, description, points)
-    {}
-    public override string GetString()
+    public EternalGoal(string name, string description, int points, bool complete, string goalType)
+    : base (name, description, points, complete, goalType)
     {
-        throw new NotImplementedException();
     }
-    public override void RecordEvent()
+    public EternalGoal() : base("EternalGoal")
+    {
+    }
+
+
+
+
+    public override string GetConsoleString()
+    {
+        return base.GetConsoleString();
+    }
+    public override string GetFileString()
+    {
+        return base.GetFileString();
+    }
+    public override int RecordEvent()
     {
         throw new NotImplementedException();
     }
