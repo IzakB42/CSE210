@@ -11,7 +11,8 @@ class SimpleGoal : BaseGoal
 
     public override int RecordEvent()
     {
-        return MarkComplete();
+        MarkComplete();
+        return _points;
         // Marks _completed as true and returns _points
     }
 

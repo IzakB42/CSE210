@@ -77,8 +77,26 @@ class Menu
             else if (_choice == 5)
             // Record Event
             {
+                // List the goals, then for the goal corresponding to the int record event
+
+                _menuGoals.DisplayGoals();
+                Console.WriteLine();
+                _menuGoals.DisplayScore();
+                Console.WriteLine();
+
+                Console.Write("Which goal did you complete? Enter the number: ");
+                string _goalNumber = Console.ReadLine();
+                // Check int again
+
+                int _goalIndex = 1-int.Parse(_goalNumber);
+
+                BaseGoal tempGoal = _menuGoals.GetGoal(_goalIndex);
+                // NOTE: Check if the above code works, or if it only creates a goal with the base class functions
                 
+                tempGoal.RecordEvent();
+                Console.WriteLine("Goal recorded");
             }
+
         }
         Console.WriteLine("Have a good day!");
     }

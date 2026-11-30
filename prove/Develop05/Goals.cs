@@ -56,6 +56,10 @@ class Goals
             
         }
     }
+    public BaseGoal GetGoal(int index)
+    {
+        return _goals[index];
+    }
     public void AddGoal(BaseGoal goal)
     {
         _goals.Add(goal);

@@ -40,6 +40,12 @@ abstract class BaseGoal
         _points = int.Parse(Console.ReadLine());
     }
 
+    public string GetGoalType()
+    {
+
+        return _goalType;
+    }
+
     public bool GetCompleted()
     {
         return _completed;
@@ -67,10 +73,9 @@ abstract class BaseGoal
         // Change to include # between words/ variables
         return $"[{completeString}] {_goalType} Goal Name: {_name}, Description: {_description} points: {_points}";
     }
-    public int MarkComplete()
+    public void MarkComplete()
     {
         _completed = true;
-        return _points;
     }
     public abstract int RecordEvent();
 }

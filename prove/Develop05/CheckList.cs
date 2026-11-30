@@ -1,3 +1,5 @@
+using System.Net.Quic;
+
 class CheckList : BaseGoal
 {
     private int _timesCompleted;
@@ -40,6 +42,29 @@ class CheckList : BaseGoal
     }
     public override int RecordEvent()
     {
-        throw new NotImplementedException();
+        int tempPoints;
+
+        _timesCompleted +=1;
+
+        // Console.Write("How many times was the goal completed? ");
+        // _timesCompleted = int.Parse(Console.ReadLine());
+        
+        // if (_timesCompleted > _timesToComplete)
+        // {
+        //     throw Error!!!
+        // }
+
+        if (_timesCompleted == _timesToComplete)
+        {
+            tempPoints = _points + _bonusPoints;
+            MarkComplete();
+        }
+
+        else
+        {
+            tempPoints = _points;
+        }
+
+        return tempPoints;
     }
 }
