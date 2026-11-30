@@ -52,6 +52,8 @@ class Goals
             {
                 _totalPoints = _totalPoints + goal.GetPoints();
             }
+
+            
         }
     }
     public void AddGoal(BaseGoal goal)

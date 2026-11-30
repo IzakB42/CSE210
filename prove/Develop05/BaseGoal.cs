@@ -2,11 +2,11 @@ using System.Runtime.InteropServices.Marshalling;
 
 abstract class BaseGoal
 {
-    private int _points;
-    private string _description;
-    private string _name;
-    private bool _completed;
-    private string _goalType;
+    protected int _points;
+    protected string _description;
+    protected string _name;
+    protected bool _completed;
+    protected string _goalType;
 
     public BaseGoal(string name, string description, int points, bool complete, string goalType)
     {

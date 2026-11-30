@@ -43,12 +43,14 @@ class Menu
 
                 else if (_goal == 2)
                 {
-                    
+                    EternalGoal e1 = new EternalGoal();
+                    _menuGoals.AddGoal(e1);
                 }
 
                 else if (_goal == 3)
                 {
-                    
+                    CheckList c1 = new CheckList();
+                    _menuGoals.AddGoal(c1);
                 }
             }
 

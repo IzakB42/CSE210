@@ -3,6 +3,7 @@ class EternalGoal : BaseGoal
     public EternalGoal(string name, string description, int points, bool complete, string goalType)
     : base (name, description, points, complete, goalType)
     {
+        _completed = false;
     }
     public EternalGoal() : base("EternalGoal")
     {
@@ -13,7 +14,12 @@ class EternalGoal : BaseGoal
 
     public override string GetConsoleString()
     {
-        return base.GetConsoleString();
+        string completeString = " ";
+
+        if (_completed)
+            completeString = "X";
+
+        return $"[{completeString}] {_name} ({_description}) {_points} points";
     }
     public override string GetFileString()
     {
@@ -21,6 +27,7 @@ class EternalGoal : BaseGoal
     }
     public override int RecordEvent()
     {
-        throw new NotImplementedException();
+        
+        return _points;
     }
 }
