@@ -92,9 +92,9 @@ class Menu
 
                 BaseGoal tempGoal = _menuGoals.GetGoal(_goalIndex);
                 // NOTE: Check if the above code works, or if it only creates a goal with the base class functions
-                
-                tempGoal.RecordEvent();
-                Console.WriteLine("Goal recorded");
+                tempGoal.GetConsoleString();
+                // tempGoal.RecordEvent();
+                // Console.WriteLine("Goal recorded");
             }
 
         }

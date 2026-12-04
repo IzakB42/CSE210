@@ -24,35 +24,37 @@ class Program
 
         
 
-        // string text = "15 And O how beautiful upon the mountains were their feet! 16 And again, how beautiful upon the mountains are the feet of those that are still publishing peace! 17 And again, how beautiful upon the mountains are the feet of those who shall hereafter publish peace, yea, from this time henceforth and forever!";
-        // Scripture s2 = new Scripture("Mosiah", 15, 15, 17, text);
-        // s2.Memorize();
-        Console.Clear();
-        Console.WriteLine("Which scripture would you like to memorize today?");
-        Console.WriteLine("1. Get scripture from file.");
-        Console.WriteLine("2. Input a new scripture.");
-        Console.Write("Enter a option: ");
-        int response = int.Parse(Console.ReadLine());
+        string text = "15 And O how beautiful upon the mountains were their feet! 16 And again, how beautiful upon the mountains are the feet of those that are still publishing peace! 17 And again, how beautiful upon the mountains are the feet of those who shall hereafter publish peace, yea, from this time henceforth and forever!";
+        Scripture s2 = new Scripture("Mosiah", 15, 15, 17, text);
+        s2.Memorize();
 
-        while (response != 1 && response != 2)
-            {
-                Console.Write("Please choose a valid input: ");
-                response = int.Parse(Console.ReadLine());
-            }
-        if (response ==1)
-        {
-            Load l1 = new Load("scripture_list.txt");
-            l1.ReadFromFile();
-        }
 
-        if (response ==2)
-        {
-            //Replace the inputs on the next line with the new scripture!
-            // Scripture(book, chapter, verse, text)
-            // Or Scripture(book, chapter, start verse, end verse, text)
+        // Console.Clear();
+        // Console.WriteLine("Which scripture would you like to memorize today?");
+        // Console.WriteLine("1. Get scripture from file.");
+        // Console.WriteLine("2. Input a new scripture.");
+        // Console.Write("Enter a option: ");
+        // int response = int.Parse(Console.ReadLine());
 
-            Scripture s1 = new Scripture("1 Nephi", 2, 15, "And my father dwelt in a tent.");
-            s1.Memorize();
-        }
+        // while (response != 1 && response != 2)
+        //     {
+        //         Console.Write("Please choose a valid input: ");
+        //         response = int.Parse(Console.ReadLine());
+        //     }
+        // if (response ==1)
+        // {
+        //     Load l1 = new Load("scripture_list.txt");
+        //     l1.ReadFromFile();
+        // }
+
+        // if (response ==2)
+        // {
+        //     //Replace the inputs on the next line with the new scripture!
+        //     // Scripture(book, chapter, verse, text)
+        //     // Or Scripture(book, chapter, start verse, end verse, text)
+
+        //     Scripture s1 = new Scripture("1 Nephi", 2, 15, "And my father dwelt in a tent.");
+        //     s1.Memorize();
+            // }
     }
 }
