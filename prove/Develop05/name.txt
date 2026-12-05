@@ -1,0 +1,3 @@
+blink#asfd#10#False#SimpleGoal
+Smile alot#to everyone#20#False#EternalGoal#0
+Give high-fives#to everyone#30#False#CheckList#0#4#99

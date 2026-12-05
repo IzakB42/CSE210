@@ -40,6 +40,10 @@ class CheckList : BaseGoal
 
         return $"[{completeString}] {_name} ({_description}) {_points} points -- Currently completed: {_timesCompleted}/{_timesToComplete}";
     }
+    public override string GetFileString()
+    {
+        return $"{base.GetFileString()}#{_timesCompleted}#{_timesToComplete}#{_bonusPoints}";
+    }
     public override int RecordEvent()
     {
         int tempPoints;

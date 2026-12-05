@@ -1,12 +1,15 @@
 class EternalGoal : BaseGoal
 {
-    public EternalGoal(string name, string description, int points, bool complete, string goalType)
+    private int _timesCompleted;
+    public EternalGoal(string name, string description, int points, bool complete, string goalType, int timesCompleted)
     : base (name, description, points, complete, goalType)
     {
         _completed = false;
+        _timesCompleted = timesCompleted;
     }
     public EternalGoal() : base("EternalGoal")
     {
+        _timesCompleted = 0;
     }
 
 
@@ -24,11 +27,11 @@ class EternalGoal : BaseGoal
     }
     public override string GetFileString()
     {
-        return base.GetFileString();
+        return $"{base.GetFileString()}#{_timesCompleted}";
     }
     public override int RecordEvent()
     {
-        
+        _timesCompleted+=1;
         return _points;
     }
 }

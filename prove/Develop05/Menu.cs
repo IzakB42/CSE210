@@ -25,6 +25,7 @@ class Menu
             if (_choice == 1)
             // Create Goal
             {
+                Console.WriteLine();
                 Console.WriteLine("The types of Goals are:");
                 Console.WriteLine("1. Simple Goal");
                 Console.WriteLine("2. Eternal Goal");
@@ -66,13 +67,19 @@ class Menu
             else if (_choice == 3)
             // Save Goals
             {
-                
+                Console.WriteLine("Where would you like to save your goals? (type the filename, end with .txt):");
+                _menuGoals.SetFileName(Console.ReadLine());
+
+                _menuGoals.SaveGoals();
             }
 
             else if (_choice == 4)
             // Load Goals
             {
-                
+                Console.WriteLine("What file would you like to load goals from? (type the filename, end with .txt):");
+                _menuGoals.SetFileName(Console.ReadLine());
+
+                _menuGoals.LoadGoals();
             }
             else if (_choice == 5)
             // Record Event

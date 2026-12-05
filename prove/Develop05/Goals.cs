@@ -9,7 +9,10 @@ class Goals
     //     _goals = new List<BaseGoal>();
     //     _totalPoints = 0;
     // }
-
+    public void SetFileName(string name)
+    {
+        _filename = name;
+    }
     public void LoadGoals()
     {
         string[] lines = System.IO.File.ReadAllLines(_filename);
@@ -25,7 +28,7 @@ class Goals
         {
             foreach(BaseGoal goal in _goals)
             {
-                outputFile.WriteLine(goal.GetConsoleString());
+                outputFile.WriteLine(goal.GetFileString());
             }
         }
     }

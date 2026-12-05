@@ -66,12 +66,9 @@ abstract class BaseGoal
     }
     public virtual string GetFileString()
     {
-        string completeString = " ";
 
-        if (_completed)
-            completeString = "X";
         // Change to include # between words/ variables
-        return $"[{completeString}] {_goalType} Goal Name: {_name}, Description: {_description} points: {_points}";
+        return $"{_name}#{_description}#{_points}#{_completed}#{_goalType}";
     }
     public void MarkComplete()
     {
