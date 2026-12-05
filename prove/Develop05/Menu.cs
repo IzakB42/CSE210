@@ -88,13 +88,20 @@ class Menu
                 string _goalNumber = Console.ReadLine();
                 // Check int again
 
-                int _goalIndex = 1-int.Parse(_goalNumber);
+                int _goalIndex = int.Parse(_goalNumber)-1;
 
                 BaseGoal tempGoal = _menuGoals.GetGoal(_goalIndex);
-                // NOTE: Check if the above code works, or if it only creates a goal with the base class functions
-                tempGoal.GetConsoleString();
-                // tempGoal.RecordEvent();
-                // Console.WriteLine("Goal recorded");
+
+                if (tempGoal.GetCompleted()==false)
+                {
+                    _menuGoals.AddPoints(tempGoal.RecordEvent());
+                    Console.WriteLine("Goal recorded");
+                }
+                else
+                {
+                    Console.WriteLine("You already completed this goal!");
+                }
+                Console.WriteLine();
             }
 
         }

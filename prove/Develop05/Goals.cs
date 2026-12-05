@@ -44,18 +44,11 @@ class Goals
     {
         Console.WriteLine($"You have {_totalPoints} points.");
     }
-    public void PointTracker()
+    public void AddPoints(int points)
     {
-        foreach(BaseGoal goal in _goals)
-        {
-            if (goal.GetCompleted())
-            {
-                _totalPoints = _totalPoints + goal.GetPoints();
-            }
-
-            
-        }
+        _totalPoints = _totalPoints + points;
     }
+
     public BaseGoal GetGoal(int index)
     {
         return _goals[index];

@@ -16,6 +16,7 @@ class EternalGoal : BaseGoal
     {
         string completeString = " ";
 
+        // if statement not necessary, just to make sure it isn't marked as completed
         if (_completed)
             completeString = "X";
 
