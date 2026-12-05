@@ -31,7 +31,7 @@ class EternalGoal : BaseGoal
     }
     public override int RecordEvent()
     {
-        _timesCompleted+=1;
+        _timesCompleted++;
         return _points;
     }
 }

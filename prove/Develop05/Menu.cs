@@ -58,6 +58,7 @@ class Menu
             else if (_choice == 2)
             // List Goals
             {
+                Console.WriteLine();
                 _menuGoals.DisplayGoals();
                 Console.WriteLine();
                 _menuGoals.DisplayScore();

@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations;
+
 class Goals
 {
     private List<BaseGoal> _goals = new();
@@ -15,12 +17,46 @@ class Goals
     }
     public void LoadGoals()
     {
+        BaseGoal tempGoal;
         string[] lines = System.IO.File.ReadAllLines(_filename);
 
         foreach (string line in lines)
         {
+            string[] parts = line.Split('#');
+
+            string name = parts[0];
+            string description = parts[1];
+            int points = int.Parse(parts[2]);
+            bool complete = bool.Parse(parts[3]);
+            string type = parts[4];
             
+            if (type != "SimpleGoal")
+            {
+                int timesCompleted = int.Parse(parts[5]);
+                if (type == "CheckList")
+                {
+                    int timesToComplete = int.Parse(parts[6]);
+                    int bonusPoints = int.Parse(parts[7]);
+
+                    tempGoal = new CheckList(name, description, points, complete, type, timesCompleted, timesToComplete, bonusPoints);
+                    for (int i=0; i<timesCompleted;i++)
+                    {
+                        
+                    }
+                }
+                else
+                {
+                    tempGoal = new EternalGoal(name, description, points, complete, type, timesCompleted);
+                }
+            }
+            else
+            {
+                tempGoal = new SimpleGoal(name, description, points, complete, type);
+            }
+
+            _goals.Add(tempGoal);
         }
+
     }
     public void SaveGoals()
     {
@@ -59,10 +95,5 @@ class Goals
     public void AddGoal(BaseGoal goal)
     {
         _goals.Add(goal);
-    }
-
-    public void ObtainFileName(string file)
-    {
-        _filename = file;
     }
 }

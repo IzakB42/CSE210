@@ -64,6 +64,7 @@ abstract class BaseGoal
         return $"[{completeString}] {_name} ({_description}) {_points} points";
 
     }
+    
     public virtual string GetFileString()
     {
 

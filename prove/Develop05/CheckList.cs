@@ -48,7 +48,7 @@ class CheckList : BaseGoal
     {
         int tempPoints;
 
-        _timesCompleted +=1;
+        _timesCompleted ++;
 
         // Console.Write("How many times was the goal completed? ");
         // _timesCompleted = int.Parse(Console.ReadLine());
