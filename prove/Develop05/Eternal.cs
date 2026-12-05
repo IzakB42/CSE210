@@ -12,7 +12,10 @@ class EternalGoal : BaseGoal
         _timesCompleted = 0;
     }
 
-
+    public int GetTimesCompleted()
+    {
+        return _timesCompleted;
+    }
 
 
     public override string GetConsoleString()
@@ -33,5 +36,14 @@ class EternalGoal : BaseGoal
     {
         _timesCompleted++;
         return _points;
+    }
+    public override int LoadPoints()
+    {
+        int tempPoints = 0;
+        for (int i = 0; i< (_timesCompleted-1); i++)
+        {
+            tempPoints = tempPoints + _points;
+        }
+        return tempPoints;
     }
 }

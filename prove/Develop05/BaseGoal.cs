@@ -64,7 +64,7 @@ abstract class BaseGoal
         return $"[{completeString}] {_name} ({_description}) {_points} points";
 
     }
-    
+
     public virtual string GetFileString()
     {
 
@@ -76,4 +76,6 @@ abstract class BaseGoal
         _completed = true;
     }
     public abstract int RecordEvent();
+
+    public abstract int LoadPoints();
 }

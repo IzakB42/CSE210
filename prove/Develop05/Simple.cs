@@ -16,4 +16,18 @@ class SimpleGoal : BaseGoal
         // Marks _completed as true and returns _points
     }
 
+    public override int LoadPoints()
+    {
+        int tempPoints = 0;
+
+        if (_completed)
+        {
+            tempPoints = _points;
+        }
+        else
+        {
+            tempPoints = 0;
+        }
+        return tempPoints;
+    }
 }

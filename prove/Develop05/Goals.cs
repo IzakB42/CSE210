@@ -17,6 +17,7 @@ class Goals
     }
     public void LoadGoals()
     {
+        _totalPoints = 0;
         BaseGoal tempGoal;
         string[] lines = System.IO.File.ReadAllLines(_filename);
 
@@ -39,10 +40,6 @@ class Goals
                     int bonusPoints = int.Parse(parts[7]);
 
                     tempGoal = new CheckList(name, description, points, complete, type, timesCompleted, timesToComplete, bonusPoints);
-                    for (int i=0; i<timesCompleted;i++)
-                    {
-                        
-                    }
                 }
                 else
                 {
@@ -55,9 +52,35 @@ class Goals
             }
 
             _goals.Add(tempGoal);
+
+            foreach (BaseGoal goal in _goals)
+            {
+                AddPoints(goal.LoadPoints());
+            }
         }
 
     }
+
+    // public void LoadPoints()
+    // {
+    //     _totalPoints = 0;
+
+    //     foreach(BaseGoal goal in _goals)
+    //     {
+    //         if (goal.GetGoalType() == "SimpleGoal")
+    //         {
+    //             if (goal.GetCompleted())
+    //             {
+    //                 AddPoints(goal.GetPoints());
+    //             }
+    //         }
+    //         else if (goal.GetGoalType() == "EternalGoal")
+    //         {
+                
+    //             for (int i = 0; i<{} ; i++);
+    //         }
+    //     }
+    // }
     public void SaveGoals()
     {
         using (StreamWriter outputFile = new StreamWriter(_filename))
@@ -96,4 +119,5 @@ class Goals
     {
         _goals.Add(goal);
     }
+
 }

@@ -81,6 +81,8 @@ class Menu
                 _menuGoals.SetFileName(Console.ReadLine());
 
                 _menuGoals.LoadGoals();
+
+
             }
             else if (_choice == 5)
             // Record Event
