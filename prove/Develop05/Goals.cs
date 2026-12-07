@@ -52,7 +52,8 @@ class Goals
             }
 
             _goals.Add(tempGoal);
-
+            
+            _totalPoints=0;
             foreach (BaseGoal goal in _goals)
             {
                 AddPoints(goal.LoadPoints());

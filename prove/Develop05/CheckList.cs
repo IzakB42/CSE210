@@ -74,14 +74,14 @@ class CheckList : BaseGoal
     public override int LoadPoints()
     {
         int tempPoints = 0;
-        for (int i = 0; i< (_timesCompleted-1); i++)
+        for (int i = 0; i < _timesCompleted; i++)
         {
-            tempPoints = tempPoints + _points;
+            tempPoints += _points;
         }
         
         if (_timesCompleted == _timesToComplete)
         {
-            tempPoints = tempPoints + _bonusPoints;
+            tempPoints += _bonusPoints;
         }
         return tempPoints;
     }
