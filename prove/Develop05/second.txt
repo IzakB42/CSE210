@@ -1,3 +1,0 @@
-eat a whale#all of it#99#True#SimpleGoal
-Read scriptures#15 minutes#30#False#EternalGoal#1
-Give high fives#really crisp ones#20#False#CheckList#3#4#99
