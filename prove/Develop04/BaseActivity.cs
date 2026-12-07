@@ -12,7 +12,7 @@ class BaseActivity
 
     public void StartTimer()
     {
-        
+        _endTime = DateTime.Now.AddSeconds(_duration);
     }
     public bool HasTimerExpired()
     {
@@ -30,14 +30,14 @@ class BaseActivity
         }
         Console.CursorVisible= true;
     }
-    public void DisplayGreeting()
-    {
+    // public void DisplayGreeting()
+    // {
         
-    }
-    public void DisplayDescription()
-    {
+    // }
+    // public void DisplayDescription()
+    // {
         
-    }
+    // }
     public void DisplayEnding()
     {
         
@@ -75,5 +75,16 @@ class BaseActivity
             // \b moves the cursor back one space, overwrites the last character.
         }
         Console.CursorVisible=true;
+    }
+
+    public string GetPromptString(List<FlaggedString> prompts)
+    {
+        // Get random prompt and return it?
+         
+        foreach(FlaggedString prompt in prompts)
+        {
+            
+        }
+        return "";
     }
 }
