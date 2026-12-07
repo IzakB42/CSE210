@@ -2,9 +2,33 @@ using System.Buffers.Text;
 
 class BaseActivity
 {
+    private int _duration;
+    private DateTime _endTime;
+
     public BaseActivity()
     {
+        ObtainDuration();
+    }
+
+    public void StartTimer()
+    {
         
+    }
+    public bool HasTimerExpired()
+    {
+        return DateTime.Now > _endTime;
+    }
+    public void RunCountDownMessage(string message, int seconds)
+    {
+        Console.CursorVisible= false;
+        for(int i=seconds; i>0; i--)
+        {
+            Console.Clear();
+            Console.WriteLine($"{message} : {i}");
+            Thread.Sleep(1000);
+            // Tells program to sleep for 1000 milliseconds, ie 1 second.
+        }
+        Console.CursorVisible= true;
     }
     public void DisplayGreeting()
     {
@@ -22,29 +46,13 @@ class BaseActivity
     {
         
     }
-    public void StartTimer()
-    {
-        
-    }
     public void ObtainDuration()
     {
-        
+        Console.WriteLine("How long should the duration be?");
+        _duration = int.Parse(Console.ReadLine());
     }
     
-    public void RunCountDownMessage(string message, int seconds)
-    {
-        
-        Console.CursorVisible= false;
-        for(int i=seconds; i>=1; i--)
-        {
-            Console.Clear();
-            Console.WriteLine($"{message} : {i}");
-            Thread.Sleep(1000);
-            // Tells program to sleep for 1000 milliseconds, ie 1 second.
-        }
-        Console.CursorVisible= true;
-    }
-    public void DisplaySpinnerMessage(string message, int seconds)
+    public void RunSpinnerMessage(string message, int seconds)
     {
         Console.CursorVisible=false;
         Console.Clear();
@@ -58,6 +66,9 @@ class BaseActivity
             Thread.Sleep(200);
             Console.Write("\b");
             Console.Write("-");
+            Thread.Sleep(200);
+            Console.Write("\b");
+            Console.Write("*");
             Thread.Sleep(200);
             Console.Write("\b");
             

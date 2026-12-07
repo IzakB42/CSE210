@@ -1,9 +1,9 @@
 using System.Diagnostics;
 
-class ReflectionActivity : Activity
-{
-    public void RunActivity()
-    {
+// class ReflectionActivity : BaseActivity
+// {
+//     public void RunActivity()
+//     {
         
-    }
-}
+//     }
+// }
